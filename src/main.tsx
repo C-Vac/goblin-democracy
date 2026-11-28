@@ -11,6 +11,14 @@ try {
   /* cookies blocked: follow the device */
 }
 
+// Motion follows the GoblinLife site setting (gl_reduced_motion), never the browser/OS reduced-motion setting
+// (owner, 2026-11-28).
+try {
+  if (/(?:^|; )gl_reduced_motion=true(?:;|$)/.test(document.cookie)) document.documentElement.classList.add('reduce-motion');
+} catch {
+  /* cookies blocked: full motion */
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
