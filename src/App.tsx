@@ -84,7 +84,7 @@ export function App() {
 
   const start = () => {
     window.clearInterval(timer.current);
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = document.documentElement.classList.contains('reduce-motion');
     if (reduce) { setPhase(DONE); setMode('reported'); return; }
     setPhase(0);
     setMode('oversight');
